@@ -7,6 +7,21 @@ import logging
 
 logger = logging.getLogger(__name__)
 
+@shared_task
+def send_booking_confirmation_email(user_email, listing_title, booking_date, nights, total_price):
+    subject = "Booking Confirmation - ALX Travel App"
+    message = (
+        f"Dear User,\n\n"
+        f"Your booking for {listing_title} has been confirmed.\n"
+        f"Check-in Date: {booking_date}\n"
+        f"Nights: {nights}\n"
+        f"Total Price: ${total_price}\n\n"
+        f"Thank you for booking with us!\n\n"
+        f"- ALX Travel App Team"
+    )
+    send_mail(subject, message, settings.DEFAULT_FROM_EMAIL, [user_email])
+    return f"Booking confirmation email sent to {user_email}"
+
 @shared_task(bind=True, max_retries=3)
 def send_payment_confirmation(self, payment_id):
     """

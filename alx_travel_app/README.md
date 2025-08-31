@@ -126,3 +126,14 @@ python manage.py runserver
 
 ---
 
+## Setting Up Background Jobs for Email Notifications
+- Configured Celery for async tasks
+- Implemented booking confirmation emails
+- Emails are sent via background workers using `send_booking_confirmation_email`
+- Run with:
+  - `rabbitmq-server` (or Docker RabbitMQ)
+  - `celery -A alx_travel_app worker -l info`
+  - `python manage.py runserver`
+
+---
+

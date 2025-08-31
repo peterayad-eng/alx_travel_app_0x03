@@ -16,7 +16,7 @@ from .serializers import (
     PaymentSerializer,
     PaymentWebhookSerializer,
 )
-from .tasks import send_payment_confirmation, send_admin_payment_notification
+from .tasks import send_booking_confirmation_email, send_payment_confirmation, send_admin_payment_notification
 
 # Create your views here.
 logger = logging.getLogger(__name__)
@@ -159,6 +159,14 @@ class BookingViewSet(viewsets.ModelViewSet):
 
         return Response({"message": "Webhook processed"}, status=status.HTTP_200_OK)
 
+    def perform_create(self, serializer):
+        booking = serializer.save()
+        user_email = booking.user.email
+        listing_title = booking.listing.title
+        booking_date = booking.booking_date
+
+        # Call Celery task asynchronously
+        send_booking_confirmation_email.delay(user_email, listing_title, booking_date)
 
 class ReviewViewSet(viewsets.ModelViewSet):
     queryset = Review.objects.all()
