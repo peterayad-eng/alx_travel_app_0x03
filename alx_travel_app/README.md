@@ -11,28 +11,51 @@ A Django-based backend for an Airbnb-style rental platform with Chapa payment in
 ## Project Structure
 
 alx_travel_app/
+
 ├── alx_travel_app/
+
 │ ├── init.py
+
 │ ├── celery.py # Celery configuration
+
 │ ├── settings.py # Updated with payment config
+
 │ ├── urls.py # Updated routes
+
 │ └── wsgi.py
+
 ├── listings/
+
 │ ├── migrations/
+
 │ ├── templates/ # Email templates
+
 │ │ └── listings/
+
 │ │ └── payment_confirmation.html
+
 │ ├── init.py
+
 │ ├── admin.py
+
 │ ├── apps.py
+
 │ ├── models.py # Updated with Payment model
+
 │ ├── serializers.py # Payment serializers
+
 │ ├── tasks.py # Celery tasks
+
 │ ├── tests.py
+
 │ ├── urls.py # Payment endpoints
+
 │ └── views.py # Payment views
+
 ├── requirements.txt
+
 ├── .env # Payment credentials
+
 └── manage.py
 
 ---
